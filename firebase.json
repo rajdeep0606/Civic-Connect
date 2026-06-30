@@ -1,0 +1,12 @@
+{
+  "firestore": [
+    {
+      "database": "(default)",
+      "rules": "firestore.rules"
+    },
+    {
+      "database": "ai-studio-civicconnect-cfe6237b-864f-4a71-9c71-79e15643387b",
+      "rules": "firestore.rules"
+    }
+  ]
+}

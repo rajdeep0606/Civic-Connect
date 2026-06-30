@@ -1,0 +1,10 @@
+{
+  "name": "Civic Connect",
+  "description": "A comprehensive full-stack web application for civic engagement and community issue reporting.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

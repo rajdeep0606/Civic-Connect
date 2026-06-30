@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "points": { "type": "number" },
+        "badges": { "type": "array" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Issue": {
+      "title": "Issue",
+      "description": "A reported civic issue",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "imageBase64": { "type": "string" },
+        "category": { "type": "string" },
+        "severity": { "type": "string" },
+        "status": { "type": "string", "enum": ["Open", "In Progress", "Resolved"] },
+        "reporterName": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "upvotes": { "type": "number" },
+        "upvotedBy": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "description", "reporterId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A comment on an issue",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "issueId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["text", "issueId", "userId", "createdAt"]
+    },
+    "Validation": {
+      "title": "Validation",
+      "description": "A validation record of a reported civic issue by a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "issueId": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["userId", "issueId", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles"
+    },
+    "/issues/{issueId}": {
+      "schema": { "$ref": "#/entities/Issue" },
+      "description": "Reported issues"
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments on issues"
+    },
+    "/validations/{validationId}": {
+      "schema": { "$ref": "#/entities/Validation" },
+      "description": "Validation records of civic issues"
+    }
+  }
+}
